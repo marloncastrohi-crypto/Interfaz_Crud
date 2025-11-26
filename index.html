@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Registro de Productos</title>
+   
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+          <img src="logo/logo.webp" alt="logo" />
+        </div>
+           <ul class="nav-links" id="nav-links">
+          <li><a href="/tienda.html">Tienda</a></li>
+            </ul>
+            <button class="menu-btn" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <h1>Registro de Productos</h1>
+        
+        <div id="mensaje" class="mensaje"></div>
+
+        <form id="formProducto">
+            <div class="form-group">
+                <label for="nombre">Nombre del Producto *</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Nuggets de pollo">
+            </div>
+
+            <div class="form-group">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" placeholder="Descripción detallada del producto"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="precio">Precio *</label>
+                <input type="number" id="precio" name="precio" step="0.01" min="0" required placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock *</label>
+                <input type="number" id="stock" name="stock" min="0" required placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label for="categoriaId">Categoría *</label>
+                <div class="select-with-add">
+                    <select id="categoriaId" name="categoriaId" required>
+                        <option value="">Seleccione una categoría</option>
+                    </select>
+                    <button type="button" class="btn btn-add" onclick="abrirModalCategoria()">+ Agregar</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="proveedorId">Proveedor *</label>
+                <div class="select-with-add">
+                    <select id="proveedorId" name="proveedorId" required>
+                        <option value="">Seleccione un proveedor</option>
+                    </select>
+                    <button type="button" class="btn btn-add" onclick="abrirModalProveedor()">+ Agregar</button>
+                </div>
+            </div>
+
+            <!-- Nueva sección para imagen -->
+            <div class="form-group">
+                <label for="imagenProducto">Imagen del Producto</label>
+                <input type="file" id="imagenProducto" name="imagenProducto" accept="image/jpeg,image/jpg,image/png,image/webp">
+                <small style="display: block; margin-top: 5px; color: #666;">Formatos permitidos: JPG, JPEG, PNG, WEBP (Máx. 5MB)</small>
+                
+                <!-- Vista previa de la imagen -->
+                <div id="vistaPrevia" style="display: none; margin-top: 10px;">
+                    <img id="imagenPreview" src="" alt="Vista previa" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid #ddd;">
+                    <button type="button" class="btn btn-secondary" onclick="eliminarImagen()" style="display: block; margin-top: 10px;">Eliminar imagen</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Registrar Producto</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Procesando...</p>
+        </div>
+    </div>
+
+    <!-- Modal Categoría -->
+    <div id="modalCategoria" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Nueva Categoría</h2>
+                <button class="close-btn" onclick="cerrarModalCategoria()">&times;</button>
+            </div>
+            <form id="formCategoria">
+                <div class="form-group">
+                    <label for="categoriaNombre">Nombre *</label>
+                    <input type="text" id="categoriaNombre" required placeholder="Ej: carnes frias">
+                </div>
+                <div class="form-group">
+                    <label for="categoriaDescripcion">Descripción</label>
+                    <textarea id="categoriaDescripcion" placeholder="Descripción de la categoría"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalCategoria()">Cancelar</button>
+                    <button type="submit" class="btn">Guardar Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Proveedor -->
+    <div id="modalProveedor" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Nuevo Proveedor</h2>
+                <button class="close-btn" onclick="cerrarModalProveedor()">&times;</button>
+            </div>
+            <form id="formProveedor">
+                <div class="form-group">
+                    <label for="proveedorNombre">Nombre *</label>
+                    <input type="text" id="proveedorNombre" required placeholder="Ej: Distribuidora ABC">
+                </div>
+                <div class="form-group">
+                    <label for="proveedorDireccion">Dirección *</label>
+                    <input type="text" id="proveedorDireccion" required placeholder="Ej: Calle 123 #45-67">
+                </div>
+                <div class="form-group">
+                    <label for="proveedorEmail">Email *</label>
+                    <input type="email" id="proveedorEmail" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="proveedorTelefono">Teléfono *</label>
+                    <input type="tel" id="proveedorTelefono" required placeholder="3123456789">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalProveedor()">Cancelar</button>
+                    <button type="submit" class="btn">Guardar Proveedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

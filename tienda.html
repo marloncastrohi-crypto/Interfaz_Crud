@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salsamentaria el Titi</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <link rel="icon" href="logo/logo.webp" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+  <body class="container-layout-store">
+    <header>
+      <nav>
+        <div class="logo" id="logo">
+          <img src="logo/logo.webp" alt="logo" />
+        </div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/tienda.html">Tienda</a></li>
+        </ul>
+        <div id="tienda" class="seccion" style="display: none">
+          Contenido de Tienda
+        </div>
+  
+        <div class="hamburguer" id="hamburguer">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
+    </header>
+
+    <section>
+      <div>
+        <h1>Bienvenido aqui podras conocer todos nuestros productos</h1>
+      </div>
+      <div class="lineas-titulo">
+        <hr />
+        <span>Lineas Comerciales</span>
+        <hr />
+      </div>
+    </section>
+
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/+573107590848" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="tabs">
+
+    </div>
+
+    <!-- Carrito -->
+    <div class="cart">🛒 <span id="cart-count">0</span></div>
+
+    <!-- Popup del carrito -->
+    <div id="cart-popup">
+      <div id="cart-details">
+        <h3>Carrito de Compras</h3>
+        <ul id="cart-items"></ul>
+        <p><strong>Total:</strong> $<span id="cart-total">0.00</span></p>
+        <button onclick="closeCart()">Cerrar</button>
+      </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white p-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Información de contacto -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">Contacto</h3>
+          <p>Teléfono: 3107590848</p>
+          <p>Email: sergiocastro20191@gmail.com</p>
+          <p>
+            Dirección: Calle 25b sur #29-04 San Jorge, Neiva-Huila, Colombia
+          </p>
+          <br />
+        </div>
+        <!-- Mapa de ubicación -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">Ubicación</h3>
+          <div class="w-full h-48">
+            <iframe
+              class="iframe-google-maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.6931885121203!2d-75.27426322579186!3d2.904424497072012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3b73ecaa6b5b67%3A0x2ec591d9b37db35b!2sCl.%2025%20Bis%20%2329-150%2C%20Neiva%2C%20Huila!5e0!3m2!1ses-419!2sco!4v1747236296253!5m2!1ses-419!2sco"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+        <!-- Redes sociales -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">Síguenos</h3>
+          <ul>
+            <li>
+              <a
+                href="https://www.facebook.com/share/1APigGL1E5/?mibextid=wwXlfr"
+                class="hover:underline"
+                >Facebook</a
+              >
+            </li>
+          </ul>
+          <br />
+        </div>
+      </div>
+      <div class="mt-8 text-center text-sm text-gray-400">
+        | © 2025 TuSitio | Todos los derechos reservados | hecho por estudiante
+        de la FET |
+      </div>
+    </footer>
+
+    <script src="tienda.js"></script>
+  </body>
+</html>
